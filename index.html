@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosophy Archive Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop glow-one"></div>
+  <div class="backdrop glow-two"></div>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Knowledge Vault</p>
+        <h1>Philosophy Archive Desk</h1>
+      </div>
+      <div class="topbar-badges">
+        <span id="entryCountBadge">0 notes saved</span>
+        <span id="draftBadge">Draft empty</span>
+        <span>Smart paste + editable archive</span>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Built For Thoughtful Study</p>
+        <h2>Write, paste, organize, and revisit every philosophy in one beautiful desk.</h2>
+        <p class="intro">
+          Save the philosophy name, author, date, main points, and your personal
+          experience in one place. If you copy bullet points, numbered lists, or
+          comma-separated ideas and paste them, the app converts them into clean
+          point-wise notes automatically and shows everything in editable table form.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" id="sampleButton" type="button">Add Sample Note</button>
+          <button class="ghost-btn" id="clearButton" type="button">Clear All Notes</button>
+        </div>
+
+        <div class="feature-strip">
+          <span>Auto point formatting</span>
+          <span>Draft autosave</span>
+          <span>Favorite important ideas</span>
+          <span>CSV / JSON / TXT export</span>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span>Saved Notes</span>
+            <strong id="entryCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Named Philosophies</span>
+            <strong id="titleCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Authors Covered</span>
+            <strong id="schoolCount">0</strong>
+          </article>
+          <article class="stat-card accent-card">
+            <span>Total Main Points</span>
+            <strong id="pointCount">0</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="insight-panel">
+        <p class="eyebrow">How To Use</p>
+        <ol class="guide-list">
+          <li>Fill in the philosophy name, author, and date.</li>
+          <li>Main points me copied list paste karo, app usko point-wise format kar dega.</li>
+          <li>Save karne ke baad sab niche table aur cards me show hoga.</li>
+          <li>Edit, duplicate, favorite, search, filter, aur export kabhi bhi karo.</li>
+        </ol>
+
+        <div class="highlight-card">
+          <span>Paste support</span>
+          <strong>Bullets, numbered lists, comma-separated text, aur semicolon lists sab supported hain</strong>
+        </div>
+
+        <div class="preview-widget">
+          <p class="mini-label">Live point preview</p>
+          <div id="livePointPreview" class="preview-box">
+            <p>Type or paste your main points to preview them here.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-head">
+          <p class="eyebrow">New Entry</p>
+          <h3>Add A Philosophy Note</h3>
+        </div>
+
+        <form id="philosophyForm" class="entry-form">
+          <input id="editId" name="editId" type="hidden">
+
+          <div class="field-grid">
+            <div class="field-group">
+              <label for="title">Philosophy Name</label>
+              <input id="title" name="title" type="text" placeholder="Example: Stoicism" required>
+            </div>
+
+            <div class="field-group">
+              <label for="philosopher">Author / Philosopher</label>
+              <input id="philosopher" name="philosopher" type="text" placeholder="Example: Marcus Aurelius" required>
+            </div>
+
+            <div class="field-group">
+              <label for="studyDate">Date</label>
+              <input id="studyDate" name="studyDate" type="date">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="summary">Main Points / Philosophy Points</label>
+              <button class="tiny-btn" id="formatPointsButton" type="button">Format Points</button>
+            </div>
+            <textarea id="summary" name="summary" rows="7" placeholder="Paste copied points here...&#10;Examples:&#10;1. Self-control is strength, 2. Reactions shape peace, 3. Focus on what you can control" required></textarea>
+            <p class="field-help">Tip: bullets, numbered lines, commas, and semicolons are automatically converted into point-wise notes.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="idea">Simple Meaning / Main Understanding</label>
+            <textarea id="idea" name="idea" rows="4" placeholder="Write the simple meaning or what you understood..." required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="notes">Personal Experiences / Reflections</label>
+            <textarea id="notes" name="notes" rows="5" placeholder="Write your own experience, reflection, or practical life connection..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-btn" id="submitButton" type="submit">Save Note</button>
+            <button class="ghost-btn" id="resetButton" type="button">Reset Form</button>
+            <button class="ghost-btn" id="cancelEditButton" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel names-panel">
+        <div class="section-head">
+          <p class="eyebrow">Quick List</p>
+          <h3>Saved Philosophy Names</h3>
+        </div>
+
+        <div class="micro-stats">
+          <div>
+            <span>Favorites</span>
+            <strong id="favoriteCount">0</strong>
+          </div>
+          <div>
+            <span>Visible Results</span>
+            <strong id="visibleCount">0</strong>
+          </div>
+        </div>
+
+        <ul id="nameList" class="name-list">
+          <li class="empty-list">No philosophy names saved yet.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="panel tools-panel">
+      <div class="section-head">
+        <p class="eyebrow">Search And Export</p>
+        <h3>Manage Your Archive</h3>
+      </div>
+
+      <div class="tools-row">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">Search philosophy notes</label>
+          <input id="searchInput" type="search" placeholder="Search by philosophy name, author, meaning, or experience...">
+        </div>
+
+        <div class="inline-controls">
+          <div class="filter-group" role="group" aria-label="Filter notes">
+            <button class="filter-chip active" id="filterAllButton" type="button" data-filter="all">All</button>
+            <button class="filter-chip" id="filterFavoritesButton" type="button" data-filter="favorites">Favorites</button>
+            <button class="filter-chip" id="filterRecentButton" type="button" data-filter="recent">Recent</button>
+          </div>
+
+          <label class="sort-box" for="sortSelect">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="updated-desc">Latest updated</option>
+              <option value="date-desc">Newest date</option>
+              <option value="date-asc">Oldest date</option>
+              <option value="title-asc">Name A-Z</option>
+              <option value="author-asc">Author A-Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="download-row">
+          <button class="ghost-btn" id="downloadJsonButton" type="button">Download JSON</button>
+          <button class="ghost-btn" id="downloadCsvButton" type="button">Download CSV</button>
+          <button class="ghost-btn" id="downloadTxtButton" type="button">Download TXT</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-head">
+        <p class="eyebrow">Saved Table</p>
+        <h3>Your Philosophy Notes Table</h3>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Star</th>
+              <th>Name</th>
+              <th>Author</th>
+              <th>Date</th>
+              <th>Main Points</th>
+              <th>Simple Meaning</th>
+              <th>Personal Experiences</th>
+              <th>Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="10" class="empty-table">No notes added yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="section-head">
+        <p class="eyebrow">Reading Cards</p>
+        <h3>Detailed Note Preview</h3>
+      </div>
+
+      <div id="cardGrid" class="card-grid">
+        <article class="empty-card">
+          <h4>Your archive is empty</h4>
+          <p>Add your first philosophy note to see it appear here as a detailed card.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
